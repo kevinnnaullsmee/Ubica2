@@ -1,0 +1,50 @@
+<section class="form-card">
+  <h1>Crear evento</h1>
+  <p>Formulario alineado al esquema `createEventSchema` del backend.</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <select formControlName="placeId">
+      <option value="">Lugar</option>
+      <option *ngFor="let place of places()" [value]="place.id">{{ place.name }}</option>
+    </select>
+
+    <select formControlName="categoryId">
+      <option value="">Categoría (opcional)</option>
+      <option *ngFor="let category of categories()" [value]="category.id">{{ category.name }}</option>
+    </select>
+
+    <input type="text" formControlName="title" placeholder="Título" />
+    <input type="text" formControlName="description" placeholder="Descripción" />
+    <input type="text" formControlName="dressCode" placeholder="Dress code" />
+    <input type="number" formControlName="minAge" placeholder="Edad mínima" />
+    <input type="text" formControlName="currency" placeholder="Moneda (COP)" />
+    <input type="number" formControlName="priceFrom" placeholder="Precio desde" />
+    <input type="number" formControlName="priceTo" placeholder="Precio hasta" />
+    <input type="text" formControlName="startTime" placeholder="Hora inicio (ej: 20:00:00)" />
+    <input type="text" formControlName="endTime" placeholder="Hora fin (ej: 23:00:00)" />
+
+    <select formControlName="status">
+      <option value="ACTIVE">ACTIVE</option>
+      <option value="CANCELLED">CANCELLED</option>
+      <option value="SUSPENDED">SUSPENDED</option>
+    </select>
+
+    <select formControlName="recurrenceWeekday">
+      <option value="">Recurrencia semanal (opcional)</option>
+      <option value="0">Domingo</option>
+      <option value="1">Lunes</option>
+      <option value="2">Martes</option>
+      <option value="3">Miércoles</option>
+      <option value="4">Jueves</option>
+      <option value="5">Viernes</option>
+      <option value="6">Sábado</option>
+    </select>
+
+    <input type="date" formControlName="specialDate" placeholder="Fecha especial (opcional)" />
+
+    <button type="submit">Crear evento</button>
+  </form>
+
+  <p class="error" *ngIf="error()">{{ error() }}</p>
+  <p class="info" *ngIf="info()">{{ info() }}</p>
+</section>

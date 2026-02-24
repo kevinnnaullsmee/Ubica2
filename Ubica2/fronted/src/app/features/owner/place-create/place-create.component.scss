@@ -1,0 +1,63 @@
+.form-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(23, 70, 62, 0.16);
+  border-radius: 1rem;
+  padding: 1.2rem;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+}
+
+p {
+  color: var(--text-soft);
+}
+
+form {
+  margin-top: 0.8rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+input,
+select,
+button {
+  min-height: 2.45rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(24, 64, 56, 0.3);
+  padding: 0.45rem 0.7rem;
+  font: inherit;
+}
+
+button {
+  grid-column: span 2;
+  border: none;
+  background: #1a6a57;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.error {
+  color: #b03c34;
+  font-weight: 600;
+}
+
+.info {
+  color: #1f704a;
+  font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    grid-column: span 1;
+  }
+}

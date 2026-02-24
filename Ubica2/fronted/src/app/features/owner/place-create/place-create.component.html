@@ -1,0 +1,52 @@
+<section class="form-card">
+  <h1>Crear lugar</h1>
+  <p>Formulario alineado al esquema `createPlaceSchema` del backend.</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <select formControlName="cityId">
+      <option value="">Ciudad</option>
+      <option *ngFor="let city of cities()" [value]="city.id">{{ city.name }}</option>
+    </select>
+
+    <select formControlName="placeTypeId">
+      <option value="">Tipo de lugar</option>
+      <option *ngFor="let type of placeTypes()" [value]="type.id">{{ type.name }}</option>
+    </select>
+
+    <input type="text" formControlName="name" placeholder="Nombre" />
+    <input type="text" formControlName="description" placeholder="Descripción" />
+    <input type="text" formControlName="addressLine" placeholder="Dirección" />
+    <input type="text" formControlName="neighborhood" placeholder="Barrio" />
+    <input type="number" step="0.000001" formControlName="latitude" placeholder="Latitud" />
+    <input type="number" step="0.000001" formControlName="longitude" placeholder="Longitud" />
+
+    <select formControlName="priceLevel">
+      <option value="">Precio</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+    </select>
+
+    <select formControlName="status">
+      <option value="DRAFT">DRAFT</option>
+      <option value="PUBLISHED">PUBLISHED</option>
+      <option value="SUSPENDED">SUSPENDED</option>
+    </select>
+
+    <select formControlName="contactType">
+      <option value="PHONE">PHONE</option>
+      <option value="WHATSAPP">WHATSAPP</option>
+      <option value="EMAIL">EMAIL</option>
+      <option value="WEBSITE">WEBSITE</option>
+    </select>
+
+    <input type="text" formControlName="contactValue" placeholder="Contacto primario (opcional)" />
+
+    <button type="submit">Crear lugar</button>
+  </form>
+
+  <p class="error" *ngIf="error()">{{ error() }}</p>
+  <p class="info" *ngIf="info()">{{ info() }}</p>
+</section>

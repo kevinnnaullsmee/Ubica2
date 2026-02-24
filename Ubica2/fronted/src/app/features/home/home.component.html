@@ -1,0 +1,72 @@
+<section class="hero">
+  <div>
+    <p class="eyebrow">Descubre lugares con identidad</p>
+    <h1>Frontend profesional para Ubica2</h1>
+    <p>
+      Navega lugares y eventos de forma visual, filtra por ciudad y precio, y gestiona tu experiencia
+      en tiempo real con integración directa al backend.
+    </p>
+  </div>
+</section>
+
+<section class="filters card">
+  <form [formGroup]="form" (ngSubmit)="onFilter()">
+    <input formControlName="search" placeholder="Buscar por nombre" />
+
+    <select formControlName="cityId">
+      <option value="">Todas las ciudades</option>
+      <option *ngFor="let city of cities()" [value]="city.id">{{ city.name }}</option>
+    </select>
+
+    <select formControlName="placeTypeId">
+      <option value="">Todos los tipos</option>
+      <option *ngFor="let type of placeTypes()" [value]="type.id">{{ type.name }}</option>
+    </select>
+
+    <select formControlName="priceLevel">
+      <option value="">Precio</option>
+      <option value="1">$</option>
+      <option value="2">$$</option>
+      <option value="3">$$$</option>
+      <option value="4">$$$$</option>
+      <option value="5">$$$$$</option>
+    </select>
+
+    <label class="switch">
+      <input type="checkbox" formControlName="openNow" />
+      <span>Abierto ahora</span>
+    </label>
+
+    <button type="submit">Filtrar</button>
+  </form>
+</section>
+
+<p class="error" *ngIf="error()">{{ error() }}</p>
+
+<section class="grid" *ngIf="!loading(); else loader">
+  <article class="place card" *ngFor="let place of places()">
+    <div class="place-top">
+      <span class="type">{{ place.placeType?.name || 'Lugar' }}</span>
+      <span class="status" [class.pub]="place.status === 'PUBLISHED'">{{ place.status }}</span>
+    </div>
+
+    <h3>{{ place.name }}</h3>
+    <p>{{ place.description || 'Sin descripción' }}</p>
+
+    <div class="meta">
+      <span>{{ place.city?.name || 'Ciudad no disponible' }}</span>
+      <span *ngIf="place.priceLevel">Nivel {{ place.priceLevel }}/5</span>
+    </div>
+
+    <div class="actions">
+      <a [routerLink]="['/places', place.id]" class="btn-main">Ver detalle</a>
+      <button type="button" class="btn-light" (click)="toggleFavorite(place.id)">
+        {{ favoriteIds().has(place.id) ? 'Quitar favorito' : 'Guardar' }}
+      </button>
+    </div>
+  </article>
+</section>
+
+<ng-template #loader>
+  <div class="loading card">Cargando lugares...</div>
+</ng-template>
